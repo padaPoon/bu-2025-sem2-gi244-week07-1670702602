@@ -4,18 +4,22 @@ public class SpawnManager : MonoBehaviour
 {
     public Transform spawnPoint;
     public GameObject obstaclePrefab;
-
+    
     void Start()
     {
-
+        InvokeRepeating("Spawn", 0 , 2.0f);
     }
 
     void Spawn()
     {
-        Instantiate(
+        /*if (player.isGameOver == false)*/
+        if (!PlayerController.isGameOver)
+        {
+            Instantiate(
             obstaclePrefab,
             spawnPoint.position,
             obstaclePrefab.transform.rotation
-        );
+            );
+        }
     }
 }

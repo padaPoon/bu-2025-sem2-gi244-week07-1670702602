@@ -13,6 +13,10 @@ public class MoveLeft : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        transform.Translate(Vector3.left * Time.deltaTime);
+        //changed static variable in PlayerController can access it without creating an instance of PlayerController
+        if (!PlayerController.isGameOver)
+        {
+            transform.Translate(speed * Time.deltaTime * Vector3.left);
+        }
     }
 }
